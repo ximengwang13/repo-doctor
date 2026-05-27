@@ -1,0 +1,38 @@
+name: Repo Doctor
+description: Check whether a repository is ready to share as an open source project.
+author: Repo Doctor contributors
+branding:
+  icon: activity
+  color: blue
+inputs:
+  path:
+    description: Repository path to scan.
+    required: false
+    default: "."
+  min-score:
+    description: Fail the action when the score is below this number.
+    required: false
+    default: "70"
+  format:
+    description: Report format. Use text, markdown, or json.
+    required: false
+    default: "markdown"
+  lang:
+    description: Report language. Use zh or en.
+    required: false
+    default: "zh"
+  output-file:
+    description: Optional file path to write the report.
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Run Repo Doctor
+      shell: bash
+      run: |
+        args=("scan" "${{ inputs.path }}" "--format" "${{ inputs.format }}" "--lang" "${{ inputs.lang }}" "--fail-under" "${{ inputs['min-score'] }}")
+        if [ -n "${{ inputs['output-file'] }}" ]; then
+          args+=("--output" "${{ inputs['output-file'] }}")
+        fi
+        node "$GITHUB_ACTION_PATH/bin/repo-doctor.js" "${args[@]}"

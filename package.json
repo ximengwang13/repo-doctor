@@ -1,0 +1,33 @@
+{
+  "name": "repo-doctor",
+  "version": "0.1.0",
+  "description": "A zero-dependency CLI that checks whether a repository is ready to share as an open source project.",
+  "type": "module",
+  "bin": {
+    "repo-doctor": "./bin/repo-doctor.js"
+  },
+  "scripts": {
+    "scan": "node ./bin/repo-doctor.js scan .",
+    "test": "node --test"
+  },
+  "keywords": [
+    "github",
+    "cli",
+    "open-source",
+    "repository",
+    "health-check",
+    "developer-tools"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ]
+}
